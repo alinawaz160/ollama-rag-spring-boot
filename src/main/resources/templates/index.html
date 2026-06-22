@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nisum Ollama RAG Demo</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Nisum Ollama RAG Demo</h1>
+            <p class="subtitle">Chat with your documents — 100% Local, 100% Private</p>
+            <div class="badges">
+                <span class="badge">Ollama</span>
+                <span class="badge">Spring AI</span>
+                <span class="badge">RAG</span>
+                <span class="badge offline">🔒 Offline</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="card upload-card">
+                <h2>📄 Step 1: Upload a Document</h2>
+                <p>Upload a PDF (company policy, technical doc, etc.) to build your knowledge base.</p>
+
+                <div class="upload-area" id="dropZone">
+                    <div class="upload-icon">📁</div>
+                    <p>Drag & drop your PDF here or <span class="browse">browse</span></p>
+                    <input type="file" id="fileInput" accept=".pdf" hidden>
+                </div>
+
+                <div id="uploadStatus" class="status hidden"></div>
+
+                <div class="uploaded-files">
+                    <h3>📚 Uploaded Documents</h3>
+                    <ul id="fileList">
+                        <li class="empty">No documents uploaded yet</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card chat-card">
+                <h2>💬 Step 2: Chat With Your Documents</h2>
+                <p>Ask questions about the uploaded documents. The AI will answer based ONLY on your data.</p>
+
+                <a href="/chat" class="btn btn-primary">🚀 Launch Chat Interface</a>
+            </div>
+
+            <div class="card info-card">
+                <h2>⚙️ How It Works</h2>
+                <div class="flow">
+                    <div class="flow-step">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <strong>Upload</strong>
+                            <span>PDF → Text extraction</span>
+                        </div>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <strong>Chunk & Embed</strong>
+                            <span>Split into chunks → Vectorize</span>
+                        </div>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-num">3</div>
+                        <div class="step-text">
+                            <strong>Store</strong>
+                            <span>Save in Vector DB</span>
+                        </div>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-num">4</div>
+                        <div class="step-text">
+                            <strong>Query & Retrieve</strong>
+                            <span>Find relevant chunks</span>
+                        </div>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-num">5</div>
+                        <div class="step-text">
+                            <strong>Generate</strong>
+                            <span>Ollama answers with context</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>🔒 All processing happens locally — No data leaves your machine</p>
+            <p class="nisum">Nisum Session 2026</p>
+        </footer>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nisum RAG Chat — Chat with Your Documents</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="chat-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🧠 Nisum RAG</h2>
+                <p class="model-info">Model: <strong>llama3.1</strong></p>
+                <p class="model-info">Embeddings: <strong>nomic-embed-text</strong></p>
+                <div class="status-indicator online">
+                    <span class="dot"></span> Local Ollama Running
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>📚 Documents</h3>
+                <ul id="docList" class="doc-list">
+                    <li class="empty">No documents loaded</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>💡 Demo Questions</h3>
+                <button class="suggestion" onclick="setQuestion('What is our leave policy?')">What is our leave policy?</button>
+                <button class="suggestion" onclick="setQuestion('How do I request reimbursement?')">How do I request reimbursement?</button>
+                <button class="suggestion" onclick="setQuestion('What are the working hours?')">What are the working hours?</button>
+                <button class="suggestion" onclick="setQuestion('Tell me about remote work policy')">Tell me about remote work policy</button>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="/" class="btn btn-secondary">← Back to Upload</a>
+            </div>
+        </aside>
+
+        <main class="chat-main">
+            <div class="chat-header">
+                <h2>💬 Chat with Your Documents</h2>
+                <div class="rag-toggle">
+                    <label class="toggle">
+                        <input type="checkbox" id="ragToggle" checked>
+                        <span class="slider"></span>
+                        <span class="label">RAG Enabled</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message welcome">
+                    <div class="avatar">🤖</div>
+                    <div class="content">
+                        <p><strong>Welcome to Nisum RAG Chat!</strong></p>
+                        <p>I've been loaded with your uploaded documents. Ask me anything about them.</p>
+                        <p class="hint">💡 Try: <em>"What is our leave policy?"</em> or <em>"How do I request reimbursement?"</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Ask a question about your documents..."
+                        rows="1"
+                    ></textarea>
+                    <button id="sendBtn" class="send-btn" onclick="sendMessage()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                        </svg>
+                    </button>
+                </div>
+                <p class="disclaimer">🔒 Responses are generated locally by Ollama — No data sent to the cloud</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/chat.js"></script>
+</body>
+</html>
